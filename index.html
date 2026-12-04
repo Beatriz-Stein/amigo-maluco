@@ -22,7 +22,6 @@ button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inhe
 .pk{color:var(--pink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="image" href="aranha.jpg">
 </head>
 <body>
 
@@ -233,6 +232,11 @@ a{color:inherit;text-decoration:none}
 #yt iframe{width:100%;height:100%;border:0;display:block}
 #yt #ytMin{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#0b0b0bcc;color:#fff;font-size:18px;line-height:1}
 body.blk #yt{opacity:0}
+#scare2 .pbox{position:absolute;left:50%;top:50%;width:min(60vw,240px);transform:translate(-50%,-50%);animation:pbIn .5s cubic-bezier(.2,1.6,.4,1) both}
+#scare2 .pbox .gift{width:100%;margin:0;animation:none}
+#scare2 .pbox.bye{animation:pbOut .45s ease forwards}
+@keyframes pbIn{from{transform:translate(-50%,40vh) scale(.3) rotate(-30deg)}}
+@keyframes pbOut{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
 #scare2{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 #scare2 .big{position:absolute;width:150px;height:150px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 .mini{position:absolute;width:64px;height:64px;pointer-events:none;z-index:6}
@@ -259,7 +263,7 @@ body.blk #yt{opacity:0}
     </div>
     <p class="ghint"><span class="lnk" id="gHint">Toque na caixa para abrir <b>→</b></span></p>
   </div>
-  <div class="spider real" id="spider" aria-hidden="true"><img src="aranha.jpg" alt="" decoding="async"></div>
+
   <div id="minis"></div>
 </section>
 <div class="ov" id="easy"><div class="col"><h2 class="H">ACHOU QUE IA SER FÁCIL ASSIM?</h2><div class="note lime hand">nada é de graça, Ale.</div></div></div>
@@ -417,7 +421,7 @@ body.blk #yt{opacity:0}
       </div>
       <h1 class="H h1 rv">PARABÉNS! VOCÊ FOI <span class="pk">ENGANADO COM SUCESSO.</span></h1>
       <svg class="swash" viewBox="0 0 200 14" aria-hidden="true"><path d="M4 9c40-8 120-10 192-2" stroke="#ee5fa7" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-      <p class="lead rv">Você sobreviveu à biometria, à caixa e à aranha. Agora vem a parte boa.</p>
+      <p class="lead rv">Você sobreviveu à biometria e à caixa fujona. Agora vem a parte boa.</p>
       <div class="stats">
         <div class="note rv" style="--r:-5deg"><div class="num">100<small>%</small></div><p>caiu direitinho na pegadinha.</p></div>
         <div class="note lime rv" style="--r:4deg"><div class="num"><small>+</small>1</div><p>presente esperando por você.</p></div>
@@ -476,7 +480,7 @@ body.blk #yt{opacity:0}
     </div>
       <div class="car" id="car" tabindex="0" aria-label="Carrossel de fotos e memes">
         <figure class="cd ph"><img src="g/natal.jpg" alt="A galera: feliz natal, doido" loading="lazy"><figcaption><span class="chip pink">NATAL</span><b class="H">FELIZ NATAL, DOIDO</b><small>o frango sobreviveu. a dignidade, não.</small></figcaption></figure>
-        <figure class="cd mm lime"><div class="mpol"><img src="m/pikachu.jpg" alt="" loading="lazy"><p class="hand">você quando a aranha saiu da caixa</p></div><span class="mtagm">MEME</span></figure>
+        <figure class="cd mm lime"><div class="mpol"><img src="m/pikachu.jpg" alt="" loading="lazy"><p class="hand">você correndo atrás da caixa</p></div><span class="mtagm">MEME</span></figure>
         <figure class="cd ph"><img src="g/karaoke.jpg" alt="A galera: afinados (só que não)" loading="lazy"><figcaption><span class="chip sky">KARAOKÊ</span><b class="H">AFINADOS (SÓ QUE NÃO)</b><small>o vizinho registrou queixa.</small></figcaption></figure>
         <figure class="cd mm lav"><div class="mpol"><img src="m/cano.jpg" alt="" loading="lazy"><p class="hand">sua coragem hoje</p></div><span class="mtagm">MEME</span></figure>
         <figure class="cd ph"><img src="g/casamento.jpg" alt="A galera: arrumados (raridade)" loading="lazy"><figcaption><span class="chip lime">CASAMENTO</span><b class="H">ARRUMADOS (RARIDADE)</b><small>a única foto em que todo mundo tá apresentável.</small></figcaption></figure>
@@ -540,7 +544,7 @@ body.blk #yt{opacity:0}
       <li><span>estúdio</span><span>Amigo Maluco</span></li>
       <li><span>direção</span><span>a galera</span></li>
       <li><span>roteiro</span><span>mentes perturbadas</span></li>
-      <li><span>efeitos especiais</span><span>uma aranha (cachê pago)</span></li>
+      <li><span>efeitos especiais</span><span>uma caixa fujona (cachê pago)</span></li>
       <li><span>dublagem do grito</span><span>Ale</span></li>
       <li><span>consultoria</span><span>Irineu (ele não sabe, nem eu)</span></li>
     </ul>
@@ -794,22 +798,20 @@ async function scanResult(){
   await wait(1700);await slideOut($('s2'));go(2,'s2g');sfx.chime();confetti(60);music('tension');
 }
 let taps=0,opened=false;
-const gHints=['Toque na caixa para abrir','Mais uma vez!','Quase... toca de novo!'];
+const gHints=['Toque na caixa para abrir','Ei! Volta aqui!','Ela tá fugindo de você','Tá ficando menor...','Última chance!'];
+const gFlee=[[.34,-.05,.9,-14],[-.36,.08,.75,18],[.28,.12,.6,-24],[-.18,-.08,.48,30]];
 $('gift').addEventListener('click',async()=>{
-  if(opened)return;audio();taps++;const g=$('gift');
-  g.classList.remove('wig');void g.offsetWidth;g.classList.add('wig');sfx.boing();
-  if(taps<3){$('gHint').innerHTML=gHints[taps]+' <b>→</b>';return}
-  opened=true;g.classList.add('open');sfx.pop();sfx.chime();$('gHint').textContent='abrindo...';
-  await wait(900);
-  music('silence');document.body.classList.add('blk');$('hdr').style.opacity=0;$('giftCol').style.visibility='hidden';$('s2g').classList.add('blackout');
-  await wait(1000);
-  const sp=$('spider'),s=$('s2g');s.classList.add('hot','strobe');sp.classList.add('attack');sfx.scream();sfx.shriek();flash(false,70,1);
-  shk(true);try{navigator.vibrate&&navigator.vibrate([400,60,500,60,300])}catch(_){}
-  await wait(180);flash(true,60,.9);await wait(500);flash(false,40,.7);await wait(500);flash(true,80,.6);
-  await wait(1200);shk(false);s.classList.remove('strobe');sp.classList.remove('attack');sp.classList.add('gone');
-  scurry(14);sfx.scurry();await wait(500);s.classList.remove('hot');
-  await wait(1000);sp.style.display='none';
-  const ez=$('easy');ytTrack('easy');ez.classList.add('on');document.body.classList.remove('blk');$('hdr').style.opacity='';sfx.don();flash(false,60,.6);music('sneaky');
+  if(opened)return;audio();const g=$('gift');
+  if(taps<4){const [x,y,sc,r]=gFlee[taps];const W=Math.min(innerWidth,520);taps++;
+    g.style.transition='translate .35s cubic-bezier(.2,1.6,.4,1),scale .35s cubic-bezier(.2,1.6,.4,1),rotate .35s';
+    g.style.translate=(x*W)+'px '+(y*innerHeight)+'px';g.style.scale=sc;g.style.rotate=r+'deg';
+    sfx.whoosh();sfx.boing();try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+    $('gHint').innerHTML=gHints[taps]+' <b>→</b>';return}
+  opened=true;taps++;g.style.translate='0 0';g.style.scale=1.12;g.style.rotate='0deg';
+  await wait(350);g.classList.add('open');sfx.pop();sfx.win();sfx.chime();confetti(200);flash(false,120,.5);
+  $('gHint').innerHTML='<b>finalmente!</b> abriu...';try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}
+  await wait(1200);confetti(120);await wait(1300);
+  const ez=$('easy');ytTrack('easy');ez.classList.add('on');$('hdr').style.opacity='';sfx.don();music('sneaky');
   await wait(3000);await slideOut(ez);ez.classList.remove('on');
   stage3();
 });
@@ -845,8 +847,14 @@ async function stage4(){
   flash(false,300,.9);sfx.don();loud(1);music('party');
   document.querySelectorAll('#s4 .rv').forEach(el=>reveal.observe(el));
   await wait(300);confetti(180);
-  setTimeout(()=>{if(!booming)scare2()},16000);
+  setTimeout(()=>{if(!booming)popBox()},16000);
 }
+let boxed=false;
+async function popBox(){if(boxed)return;boxed=true;const box=$('scare2'),w=document.createElement('div');w.className='pbox';
+  w.innerHTML='<div class="gift">'+$('gift').innerHTML+'</div>';box.appendChild(w);audio();sfx.boing();
+  const g=w.firstChild;await wait(700);g.classList.add('wig');sfx.whoosh();await wait(600);
+  g.classList.add('open');sfx.pop();sfx.win();confetti(260);flash(false,100,.45);try{navigator.vibrate&&navigator.vibrate([50,30,80])}catch(_){}
+  await wait(500);confetti(160);await wait(1400);w.classList.add('bye');await wait(450);w.remove()}
 let scared2=false;
 function scare2(){if(scared2)return;scared2=true;const box=$('scare2'),d=document.createElement('div');d.innerHTML=miniSVG;const el=d.firstChild;el.setAttribute('class','big');
   const y=innerHeight*(.35+Math.random()*.3);el.style.left='-170px';el.style.top=y+'px';box.appendChild(el);
