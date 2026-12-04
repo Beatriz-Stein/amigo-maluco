@@ -608,7 +608,7 @@ const sfx={
 /* ---- trilha sonora contínua (sequenciador) ---- */
 /* ---- músicas do YouTube (uma por tela) ---- */
 const NATAL_ID='WsRiktf0YP4',YT_VOL=35;
-const TRACKS={s1:'Q31M-89uJTY',s2:'Q31M-89uJTY',s2g:'QukZYs2fTaY',s3:'qeMFqkcPYcg',s4:'RaXNTOCAMD4',done:'nSpUVGQ2Fwc'};
+const TRACKS={s1:'Q31M-89uJTY',s2:'Q31M-89uJTY',s2g:'QukZYs2fTaY',s3:'qeMFqkcPYcg',s4:'RaXNTOCAMD4',easy:'qeMFqkcPYcg',done:'nSpUVGQ2Fwc'};
 let yt=null,useYT=false,ytOk=false,ytNow='Q31M-89uJTY',ytCur='Q31M-89uJTY',ytWant=false,ytMuted=false;
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;t.onerror=()=>{useYT=false};document.head.appendChild(t)})();
 window.onYouTubeIframeAPIReady=function(){const w=document.createElement('div');w.id='yt';w.innerHTML='<div id="ytp"></div>';document.body.appendChild(w);
@@ -809,7 +809,7 @@ $('gift').addEventListener('click',async()=>{
   await wait(1200);shk(false);s.classList.remove('strobe');sp.classList.remove('attack');sp.classList.add('gone');
   scurry(14);sfx.scurry();await wait(500);s.classList.remove('hot');
   await wait(1000);sp.style.display='none';
-  const ez=$('easy');ez.classList.add('on');document.body.classList.remove('blk');$('hdr').style.opacity='';sfx.don();flash(false,60,.6);music('sneaky');
+  const ez=$('easy');ytTrack('easy');ez.classList.add('on');document.body.classList.remove('blk');$('hdr').style.opacity='';sfx.don();flash(false,60,.6);music('sneaky');
   await wait(3000);await slideOut(ez);ez.classList.remove('on');
   stage3();
 });
