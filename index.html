@@ -30,8 +30,8 @@ button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;color:inhe
 .hdr{position:fixed;z-index:70;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;height:62px;border-radius:20px;background:rgba(255,246,236,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;box-shadow:0 6px 20px rgba(0,0,0,.06);transition:opacity .3s}
 .logo{font-weight:700;font-size:19px;line-height:.82;letter-spacing:-.02em}.logo span{display:block;padding-left:14px}
 .hdr-r{display:flex;align-items:center;gap:8px}
-.mpill{height:46px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.03em;white-space:nowrap}
-.mpill i{width:7px;height:7px;border-radius:50%;background:#555;display:inline-block}.mpill i.on{background:var(--lime)}
+.mpill{height:40px;padding:0 13px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:7px;font-weight:700;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+.mpill #dots{display:flex;gap:3px}.mpill i{width:6px;height:6px;border-radius:50%;background:#555;display:inline-block}.mpill i.on{background:var(--lime)}
 #mute{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.12)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #mute{transition:transform .15s}#mute:active{transform:scale(.92)}
@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}
 <header class="hdr" id="hdr">
   <div class="logo">amigo<span>maluco</span></div>
   <div class="hdr-r">
-    <div class="mpill"><span id="mlabel">MISSÃO 1/4</span><span id="dots"><i class="on"></i> <i></i> <i></i> <i></i></span></div>
+    <div class="mpill"><span id="mlabel">MISSÃO 1/6</span><span id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <button id="mute" aria-label="Silenciar som">
       <svg id="icoOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       <svg id="icoOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
@@ -163,7 +163,7 @@ a{color:inherit;text-decoration:none}
 .finger.hold #beam{opacity:1;animation:beam .6s ease-in-out infinite alternate}
 @keyframes beam{to{transform:translateY(58px)}}
 .scan-h{margin:14px 0 0;font-weight:700;font-size:17px;min-height:1.5em}
-#s2 .note{position:absolute;right:-8px;top:-34px;width:max-content;pointer-events:none;--r:6deg;padding:8px 12px;font-size:20px;z-index:3}
+#s2 .note{position:absolute;right:-8px;top:auto;bottom:-40px;width:max-content;pointer-events:none;--r:6deg;padding:8px 12px;font-size:20px;z-index:3}
 </style>
 <section class="stage" id="s2">
   <div class="col">
@@ -191,7 +191,8 @@ a{color:inherit;text-decoration:none}
 #s2g.strobe{animation:strobe .12s steps(1) infinite}
 @keyframes strobe{0%{background:#000}50%{background:#5a0000}}
 .tg{font-size:clamp(48px,14vw,74px);margin:0 0 6px}
-.gift{position:relative;display:block;width:min(74vw,300px);margin:8px auto 0;background:none;animation:float 2.6s ease-in-out infinite}
+.gift{position:relative;z-index:6;display:block;width:min(74vw,300px);margin:8px auto 0;background:none;animation:float 2.6s ease-in-out infinite}
+#s2g .tg{position:relative;z-index:1}#s2g .col>div{position:relative;z-index:5}
 .gift svg{width:100%;height:auto;overflow:visible}
 .gift .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,1.4,.3,1)}
 .gift.open .lid{transform:translateY(-120%) rotate(-28deg)}
@@ -305,6 +306,7 @@ body.blk #yt{opacity:0}
 </section>
 <style>
 #s3r{background:#b3a9f6}
+#prep{background:var(--lime)}#prep h2{font-size:clamp(50px,14vw,90px);animation:up .5s both}#prep .note{display:inline-block;margin-top:24px;--r:3deg;font-size:22px;animation:up .5s .4s both}
 #enfim{background:#0b0b0b;color:#fff}#enfim h2{font-size:clamp(54px,15vw,96px);animation:up .5s both}#enfim .note{display:inline-block;margin-top:24px;--r:-3deg;font-size:22px;color:#0b0b0b;animation:up .5s .4s both}
 #s3r h2{font-size:clamp(46px,13vw,76px);margin:0 0 8px}
 #s3r .rl{font-size:17px;margin:0 0 18px}
@@ -329,6 +331,7 @@ body.blk #yt{opacity:0}
   </div>
 </section>
 <div class="ov" id="enfim"><div class="col"><h2 class="H">ATÉ QUE<br><span class="pk">ENFIM</span><span id="enDots"></span></h2><div class="note lime hand">achou que nunca ia sair, né?</div></div></div>
+<div class="ov" id="prep"><div class="col"><h2 class="H">VOCÊ ESTÁ<br><span class="pk">PREPARADO?</span></h2><div class="note hand">não tem como voltar atrás.</div></div></div>
 <div class="ov" id="denied"><div class="col"><h2 class="H">ÓTIMA ESCOLHA. <span class="pk">COMO SE VOCÊ TIVESSE OUTRA.</span></h2><div class="note hand">o outro botão nem funcionava, Ale.</div></div></div>
 
 <!-- ETAPA 4: página final (landing) -->
@@ -420,7 +423,8 @@ body.blk #yt{opacity:0}
 #power{position:fixed;inset:0;z-index:86;display:none;align-items:center;justify-content:center;overflow:hidden;animation:bgc .5s steps(4) infinite}
 #power.on{display:flex}
 @keyframes bgc{0%{background:var(--pink)}25%{background:var(--lime)}50%{background:var(--sky)}75%{background:var(--lav)}}
-#power .hero-ale{width:min(64vw,300px);background:#fff;padding:9px 9px 30px;box-shadow:0 20px 40px rgba(0,0,0,.3);animation:bob .3s ease-in-out infinite alternate}
+#power .hero-ale{width:min(70vw,320px);background:#fff;padding:9px 9px 30px;box-shadow:0 20px 40px rgba(0,0,0,.3);animation:sway .9s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(0) scale(1.07) translateY(-10px)}100%{transform:rotate(9deg) scale(1)}}
 #power .hero-ale img{display:block;width:100%;aspect-ratio:316/348;object-fit:cover}
 @keyframes bob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.06)}}
 #power .big{position:absolute;left:12px;right:12px;bottom:9%;font-size:clamp(46px,14vw,86px);color:var(--ink);text-align:center}
@@ -542,14 +546,14 @@ body.blk #yt{opacity:0}
   <!-- CRÉDITOS -->
   <style>
   .credits{background:var(--tan);padding:80px 20px calc(50px + env(safe-area-inset-bottom));text-align:center}
-  .credits h3{font-size:clamp(32px,9.5vw,52px);margin:0 auto 28px;max-width:12ch}
-  .frame{position:relative;width:min(560px,100%);margin:0 auto;background:#fff;padding:9px 9px 34px;box-shadow:0 18px 36px rgba(0,0,0,.16);transform:rotate(-2deg)}
+  .credits h3{font-size:clamp(26px,7.6vw,52px);margin:0 auto 28px;max-width:16ch;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}
+  .frame{position:relative;width:min(560px,100%);margin:0 auto;background:#fff;padding:9px 9px 44px;box-shadow:0 18px 36px rgba(0,0,0,.16);transform:rotate(-2deg)}
   .photo{position:relative;display:block;width:100%;padding:0;border:0;cursor:pointer;overflow:hidden;aspect-ratio:1600/535;background:#000}
   .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
   .p-natal{opacity:0}.photo.natal .p-natal{opacity:1}.photo.natal .p-normal,.photo.natal .p-cover{opacity:0}
   .p-cover{position:absolute;left:0;top:0;width:44%;height:22%;background:linear-gradient(180deg,#fff 55%,rgba(255,255,255,0));-webkit-mask:linear-gradient(90deg,#000 75%,transparent);mask:linear-gradient(90deg,#000 75%,transparent);transition:opacity .6s;pointer-events:none}
   .p-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}.photo.natal .p-snow{opacity:1}
-  .frame .hand{position:absolute;left:0;right:0;bottom:6px;font-size:18px;white-space:nowrap;overflow:hidden}
+  .frame .hand{position:absolute;left:6px;right:6px;bottom:6px;font-size:16px;line-height:1.1;white-space:normal}
   .p-hint{display:inline-block;margin-top:22px}
   .roll{list-style:none;padding:0;margin:34px auto 0;max-width:360px;display:grid;gap:10px}
   .roll li{display:flex;justify-content:space-between;gap:16px;border-bottom:1.5px solid rgba(0,0,0,.12);padding-bottom:8px;font-size:15px;text-align:right}
@@ -572,7 +576,7 @@ body.blk #yt{opacity:0}
       <li><span>direção</span><span>a galera</span></li>
       <li><span>roteiro</span><span>mentes perturbadas</span></li>
       <li><span>efeitos especiais</span><span>uma caixa fujona (cachê pago)</span></li>
-      <li><span>dublagem do grito</span><span>Ale</span></li>
+      <li><span>estrela principal</span><span>Ale</span></li>
       <li><span>consultoria</span><span>Irineu (ele não sabe, nem eu)</span></li>
     </ul>
     <p class="fine">nenhum amigo foi ferido. a dignidade, sim.</p>
@@ -763,7 +767,7 @@ sfx.pop=()=>{tone(520,.12,'sine',.25,0,1200);hit(.08,3000,.2,0,'highpass')};
 async function flash(red,ms=120,op=.85){const f=$('flash');f.classList.toggle('red',!!red);f.style.transition='none';f.style.opacity=op;await wait(ms);f.style.transition='opacity .4s';f.style.opacity=0}
 let cur=1;
 function shk(on){const t=cur===4?document.querySelectorAll('#s4 .sec,#credits'):[document.body];t.forEach(e=>e.classList.toggle('shake',on))}
-function go(n,id){ytTrack(id||'s'+n);document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));$(id||'s'+n).classList.add('on');cur=n;$('mlabel').textContent='MISSÃO '+n+'/4';document.querySelectorAll('#dots i').forEach((p,i)=>p.classList.toggle('on',i<n))}
+function go(n,id){ytTrack(id||'s'+n);document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));$(id||'s'+n).classList.add('on');cur=n;const mn={s1:1,s2:2,s2g:3,s3:4,s3r:5,s4:6}[id||'s'+n]||n;$('mlabel').textContent='MISSÃO '+mn+'/6';document.querySelectorAll('#dots i').forEach((p,i)=>p.classList.toggle('on',i<mn))}
 async function type(el,text,speed=70,sound=true){el.innerHTML='';const tn=document.createTextNode('');el.appendChild(tn);const c=document.createElement('span');c.className='cur';el.appendChild(c);for(const ch of text){tn.data+=ch;if(sound&&ch!==' ')sfx.key();await wait(ch===' '?speed*1.6:speed+Math.random()*40)}return c}
 function touchFx(el){el.addEventListener('touchstart',()=>el.classList.add('touch'),{passive:true});el.addEventListener('touchend',()=>setTimeout(()=>el.classList.remove('touch'),250))}
 document.querySelectorAll('.pill').forEach(touchFx);
@@ -867,7 +871,7 @@ $('yes').addEventListener('click',async()=>{
 
 /* ================= ETAPA 3B: roleta viciada ================= */
 const PRIZES=[['VALE NADA','#e4ff5a','#0b0b0b'],['LAVAR LOUÇA','#8bb8ec','#0b0b0b'],['R$ 0,00','#fff','#0b0b0b'],['PRESENTE!','#0b0b0b','#e4ff5a'],['PAGAR O ROLÊ','#ee5fa7','#0b0b0b'],['FOTO FEIA','#e4ff5a','#0b0b0b'],['TAPA NA NUCA','#8bb8ec','#0b0b0b']];
-const RIG=[0,1,3],RMSG=[['VALE NADA.','a roleta é honesta, juro. gira de novo.'],['LAVAR LOUÇA.','que azar, hein... última chance.'],['PRESENTE!!!','olha só! a sorte virou, Ale.']];
+const RIG=[0,2,3],RMSG=[['VALE NADA.','a roleta é honesta, juro. gira de novo.'],['GANHOU R$ 0,00.','parabéns... por nada. última chance.'],['PRESENTE!!!','olha só! a sorte virou, Ale.']];
 let spins=0,wRot=0,spinning=false;
 (function(){const n=PRIZES.length,a=2*Math.PI/n;let h='';PRIZES.forEach(([t,bg,fg],i)=>{const a0=-Math.PI/2+i*a-a/2,a1=a0+a,r=100;
   h+='<path d="M0 0L'+(r*Math.cos(a0)).toFixed(2)+' '+(r*Math.sin(a0)).toFixed(2)+'A'+r+' '+r+' 0 0 1 '+(r*Math.cos(a1)).toFixed(2)+' '+(r*Math.sin(a1)).toFixed(2)+'Z" fill="'+bg+'" stroke="#0b0b0b" stroke-width="2"/>';
@@ -884,7 +888,8 @@ $('spinBtn').addEventListener('click',async()=>{if(spinning||spins>=3)return;spi
   b.style.display='none';await wait(2200);
   const en=$('enfim');$('enDots').textContent='';en.classList.add('on');sfx.don();parts.length=0;
   for(let i=0;i<5;i++){await wait(320);$('enDots').textContent+='.';sfx.blip()}
-  await wait(900);stage4();await wait(60);await slideOut(en);en.classList.remove('on')});
+  await wait(900);const pr=$('prep');pr.classList.add('on');en.classList.remove('on');sfx.heart();await wait(700);sfx.heart();await wait(1600);
+  stage4();await wait(60);await slideOut(pr);pr.classList.remove('on')});
 
 /* ================= ETAPA 4 ================= */
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');reveal.unobserve(e.target)}}),{threshold:.2});
@@ -938,15 +943,8 @@ let booming=false;
 $('done').addEventListener('click',async()=>{
   if(booming)return;booming=true;audio();
   const pw=$('power'),big=$('pBig');pw.classList.add('on');sfx.don();fireworks(10);ytTrack('done');if(!useYT)boomOn();flash(false,80,.9);
-  const pics=['pikachu','cano','picapau','joelma','chihuahua','neo'];
-  const lines=['RECEBA!!!','IRINEU!!!','MEDO: ELIMINADO','PEGADINHA!!!','ERA TUDO ARMAÇÃO','ACHA A SACOLA PRETA!'];
-  for(let i=0;i<pics.length;i++){
-    big.textContent=lines[i];big.animate([{transform:'scale(2.2) rotate(-6deg)',opacity:0},{transform:'scale(1) rotate(-2deg)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,1.6,.4,1)',fill:'forwards'});
-    const f=document.createElement('div');f.className='fly';f.innerHTML=`<img src="m/${pics[i]}.jpg" alt="">`;pw.appendChild(f);
-    const L=i%2===0;f.style.top=(10+Math.random()*40)+'%';f.style[L?'left':'right']='-40vw';
-    f.animate([{transform:`translateX(0) rotate(${L?-20:20}deg)`},{transform:`translateX(${L?'46vw':'-46vw'}) rotate(${L?-6:6}deg)`,offset:.25},{transform:`translateX(${L?'52vw':'-52vw'}) rotate(${L?-3:3}deg)`,offset:.8},{transform:`translateX(${L?'140vw':'-140vw'}) rotate(0)`}],{duration:1300,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove();
-    sfx.horn(0,.22);confetti(40);await wait(1250);
-  }
+  big.textContent='';
+  for(let i=0;i<7;i++){confetti(70);sfx.horn(0,.18);await wait(1000)}
   pw.classList.remove('on');
   const m=document.createElement('div');m.className='end on';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
   m.innerHTML='<div class="pol"><img src="ale_coroa.jpg" alt=""></div><div class="end-box"><h3 class="H">OBRIGADO POR PARTICIPAR DA EXPERIÊNCIA. <span class="pk">AGORA VÁ PEGAR SEU PRESENTE!</span></h3><small>a sacola Vans preta não vai se achar sozinha. corre!</small><button class="pill big" data-a="go">Ok, tô indo <b>→</b></button></div>';
