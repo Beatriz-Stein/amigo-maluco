@@ -871,19 +871,19 @@ $('yes').addEventListener('click',async()=>{
 
 /* ================= ETAPA 3B: roleta viciada ================= */
 const PRIZES=[['VALE NADA','#e4ff5a','#0b0b0b'],['LAVAR LOUÇA','#8bb8ec','#0b0b0b'],['R$ 0,00','#fff','#0b0b0b'],['PRESENTE!','#0b0b0b','#e4ff5a'],['PAGAR O ROLÊ','#ee5fa7','#0b0b0b'],['FOTO FEIA','#e4ff5a','#0b0b0b'],['TAPA NA NUCA','#8bb8ec','#0b0b0b']];
-const RIG=[0,2,3],RMSG=[['VALE NADA.','a roleta é honesta, juro. gira de novo.'],['GANHOU R$ 0,00.','parabéns... por nada. última chance.'],['PRESENTE!!!','olha só! a sorte virou, Ale.']];
+const RIG=[0,3],RMSG=[['VALE NADA.','tente de novo.'],['PRESENTE!!!','olha só! a sorte virou, Ale.']];
 let spins=0,wRot=0,spinning=false;
 (function(){const n=PRIZES.length,a=2*Math.PI/n;let h='';PRIZES.forEach(([t,bg,fg],i)=>{const a0=-Math.PI/2+i*a-a/2,a1=a0+a,r=100;
   h+='<path d="M0 0L'+(r*Math.cos(a0)).toFixed(2)+' '+(r*Math.sin(a0)).toFixed(2)+'A'+r+' '+r+' 0 0 1 '+(r*Math.cos(a1)).toFixed(2)+' '+(r*Math.sin(a1)).toFixed(2)+'Z" fill="'+bg+'" stroke="#0b0b0b" stroke-width="2"/>';
   h+='<text transform="rotate('+(i*360/n)+') translate(0 -62) rotate(90)" fill="'+fg+'" text-anchor="middle" dominant-baseline="middle" transform-origin="0 0">'+t+'</text>'});
   h+='<circle r="101" fill="none" stroke="#0b0b0b" stroke-width="5"/>';$('wheel').innerHTML=h})();
 function stageR(){go(3,'s3r');$('rres').textContent='';$('rnote').textContent='';}
-$('spinBtn').addEventListener('click',async()=>{if(spinning||spins>=3)return;spinning=true;audio();const b=$('spinBtn');b.disabled=true;$('rres').textContent='';$('rnote').textContent='';
+$('spinBtn').addEventListener('click',async()=>{if(spinning||spins>=RIG.length)return;spinning=true;audio();const b=$('spinBtn');b.disabled=true;$('rres').textContent='';$('rnote').textContent='';
   const t=RIG[spins],n=PRIZES.length,cur=((wRot%360)+360)%360,target=(360-t*360/n)%360;let d=target-cur;if(d<=0)d+=360;
   wRot+=360*(5+spins)+d+(Math.random()*16-8);$('wheel').style.transform='rotate('+wRot+'deg)';sfx.whoosh();
   let iv=55,el=0;const tk=()=>{if(el>4000)return;tone(1400,.03,'square',.05);const p=$('pin');p.classList.remove('tick');void p.offsetWidth;p.classList.add('tick');el+=iv;iv*=1.09;setTimeout(tk,iv)};tk();
-  await wait(4300);const [r,nt]=RMSG[spins];spins++;$('rres').innerHTML=spins===3?'<span class="pk">'+r+'</span>':r;$('rnote').textContent=nt;
-  if(spins<3){sfx.fail();b.disabled=false;b.innerHTML=(spins===1?'Girar de novo':'Última chance')+' <b>→</b>';spinning=false;return}
+  await wait(4300);const [r,nt]=RMSG[spins];spins++;$('rres').innerHTML=spins===RIG.length?'<span class="pk">'+r+'</span>':r;$('rnote').textContent=nt;
+  if(spins<RIG.length){sfx.fail();b.disabled=false;b.innerHTML='Tentar de novo <b>→</b>';spinning=false;return}
   sfx.win();confetti(220);flash(false,120,.5);try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(_){}
   b.style.display='none';await wait(2200);
   const en=$('enfim');$('enDots').textContent='';en.classList.add('on');sfx.don();parts.length=0;
