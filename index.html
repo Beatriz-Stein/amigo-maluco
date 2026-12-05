@@ -302,6 +302,30 @@ body.blk #yt{opacity:0}
     </div>
   </div>
 </section>
+<style>
+#s3r{background:#b3a9f6}
+#s3r h2{font-size:clamp(46px,13vw,76px);margin:0 0 8px}
+#s3r .rl{font-size:17px;margin:0 0 18px}
+.wheelbox{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:0 auto}
+.wheelbox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.25));transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}
+.wheelbox svg text{font-family:inherit;font-weight:800;font-size:9.5px;letter-spacing:.02em}
+.pin{position:absolute;left:50%;top:-14px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #0b0b0b;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 0 #fff)}
+.pin.tick{animation:tick .12s ease}@keyframes tick{50%{transform:translateX(-50%) rotate(-14deg)}}
+.hub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#0b0b0b;color:#e4ff5a;display:grid;place-items:center;font-weight:800;font-size:13px;border:4px solid #fff;z-index:2}
+.rres{min-height:2.4em;margin:18px 0 6px;font-size:clamp(28px,8vw,44px)}
+.rnote{min-height:1.4em;font-size:17px;margin:0 0 14px}
+#spinBtn[disabled]{opacity:.5;pointer-events:none}
+</style>
+<section class="stage" id="s3r">
+  <div class="col">
+    <h2 class="H">GIRE A <span class="pk">ROLETA.</span></h2>
+    <p class="rl">Seu prêmio vai ser sorteado agora. Boa sorte (você vai precisar).</p>
+    <div class="wheelbox"><div class="pin" id="pin"></div><svg id="wheel" viewBox="-110 -110 220 220" aria-label="Roleta de prêmios"></svg><div class="hub">GIRA</div></div>
+    <p class="H rres" id="rres" aria-live="polite"></p>
+    <p class="rnote hand" id="rnote"></p>
+    <button class="pill big" id="spinBtn">Girar a roleta <b>→</b></button>
+  </div>
+</section>
 <div class="ov" id="denied"><div class="col"><h2 class="H">ÓTIMA ESCOLHA. <span class="pk">COMO SE VOCÊ TIVESSE OUTRA.</span></h2><div class="note hand">o outro botão nem funcionava, Ale.</div></div></div>
 
 <!-- ETAPA 4: página final (landing) -->
@@ -612,7 +636,7 @@ const sfx={
 /* ---- trilha sonora contínua (sequenciador) ---- */
 /* ---- músicas do YouTube (uma por tela) ---- */
 const NATAL_ID='WsRiktf0YP4',YT_VOL=35;
-const TRACKS={s1:'Q31M-89uJTY',s2:'Q31M-89uJTY',s2g:'QukZYs2fTaY',s3:'qeMFqkcPYcg',s4:'RaXNTOCAMD4',easy:'qeMFqkcPYcg',done:'nSpUVGQ2Fwc'};
+const TRACKS={s1:'Q31M-89uJTY',s2:'Q31M-89uJTY',s2g:'QukZYs2fTaY',s3:'qeMFqkcPYcg',s4:'RaXNTOCAMD4',s3r:'qeMFqkcPYcg',easy:'qeMFqkcPYcg',done:'nSpUVGQ2Fwc'};
 let yt=null,useYT=false,ytOk=false,ytNow='Q31M-89uJTY',ytCur='Q31M-89uJTY',ytWant=false,ytMuted=false;
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;t.onerror=()=>{useYT=false};document.head.appendChild(t)})();
 window.onYouTubeIframeAPIReady=function(){const w=document.createElement('div');w.id='yt';w.innerHTML='<div id="ytp"></div>';document.body.appendChild(w);
@@ -837,8 +861,26 @@ $('yes').addEventListener('click',async()=>{
   const d=$('denied');d.classList.add('on');sfx.don();confetti(120);flash(false,100,.6);
   await wait(500);sfx.win();await wait(3200);
   await slideOut(d);d.classList.remove('on');
-  stage4();
+  stageR();
 });
+
+/* ================= ETAPA 3B: roleta viciada ================= */
+const PRIZES=[['1 ABRAÇO','#ee5fa7','#0b0b0b'],['VALE NADA','#e4ff5a','#0b0b0b'],['LAVAR LOUÇA','#8bb8ec','#0b0b0b'],['R$ 0,00','#fff','#0b0b0b'],['PRESENTE!','#0b0b0b','#e4ff5a'],['PAGAR O ROLÊ','#ee5fa7','#0b0b0b'],['FOTO FEIA','#e4ff5a','#0b0b0b'],['TAPA NA NUCA','#8bb8ec','#0b0b0b']];
+const RIG=[1,2,4],RMSG=[['VALE NADA.','a roleta é honesta, juro. gira de novo.'],['LAVAR LOUÇA.','que azar, hein... última chance.'],['PRESENTE!!!','olha só! a sorte virou, Ale.']];
+let spins=0,wRot=0,spinning=false;
+(function(){const n=PRIZES.length,a=2*Math.PI/n;let h='';PRIZES.forEach(([t,bg,fg],i)=>{const a0=-Math.PI/2+i*a-a/2,a1=a0+a,r=100;
+  h+='<path d="M0 0L'+(r*Math.cos(a0)).toFixed(2)+' '+(r*Math.sin(a0)).toFixed(2)+'A'+r+' '+r+' 0 0 1 '+(r*Math.cos(a1)).toFixed(2)+' '+(r*Math.sin(a1)).toFixed(2)+'Z" fill="'+bg+'" stroke="#0b0b0b" stroke-width="2"/>';
+  h+='<text transform="rotate('+(i*360/n)+') translate(0 -62) rotate(90)" fill="'+fg+'" text-anchor="middle" dominant-baseline="middle" transform-origin="0 0">'+t+'</text>'});
+  h+='<circle r="101" fill="none" stroke="#0b0b0b" stroke-width="5"/>';$('wheel').innerHTML=h})();
+function stageR(){go(3,'s3r');$('rres').textContent='';$('rnote').textContent='';}
+$('spinBtn').addEventListener('click',async()=>{if(spinning||spins>=3)return;spinning=true;audio();const b=$('spinBtn');b.disabled=true;$('rres').textContent='';$('rnote').textContent='';
+  const t=RIG[spins],n=PRIZES.length,cur=((wRot%360)+360)%360,target=(360-t*360/n)%360;let d=target-cur;if(d<=0)d+=360;
+  wRot+=360*(5+spins)+d+(Math.random()*16-8);$('wheel').style.transform='rotate('+wRot+'deg)';sfx.whoosh();
+  let iv=55,el=0;const tk=()=>{if(el>4000)return;tone(1400,.03,'square',.05);const p=$('pin');p.classList.remove('tick');void p.offsetWidth;p.classList.add('tick');el+=iv;iv*=1.09;setTimeout(tk,iv)};tk();
+  await wait(4300);const [r,nt]=RMSG[spins];spins++;$('rres').innerHTML=spins===3?'<span class="pk">'+r+'</span>':r;$('rnote').textContent=nt;
+  if(spins<3){sfx.fail();b.disabled=false;b.innerHTML=(spins===1?'Girar de novo':'Última chance')+' <b>→</b>';spinning=false;return}
+  sfx.win();confetti(220);flash(false,120,.5);try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(_){}
+  b.style.display='none';await wait(2600);await slideOut($('s3r'));stage4()});
 
 /* ================= ETAPA 4 ================= */
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');reveal.unobserve(e.target)}}),{threshold:.2});
